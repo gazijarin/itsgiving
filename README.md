@@ -30,6 +30,9 @@ guessed.
 
 ## Setup
 
+On Windows? Follow the [Windows quickstart](docs/windows-quickstart.md) for a
+step-by-step setup and troubleshooting guide.
+
 ```bash
 python3.12 -m venv venv
 source venv/bin/activate           # Windows: venv\Scripts\activate

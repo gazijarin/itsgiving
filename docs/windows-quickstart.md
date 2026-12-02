@@ -7,9 +7,14 @@ permission to install software.
 
 ## 1. Install Python and get the project
 
-1. Install **64-bit Python 3.12** from [python.org](https://www.python.org/downloads/).
-   The project also supports Python 3.11. Keep the Python launcher enabled if
-   the installer offers it.
+1. 1. Install **64-bit Python 3.12** from the
+   [Python 3.12.10 release page](https://www.python.org/downloads/release/python-31210/).
+   Under **Files**, choose **Windows installer (64-bit)**. The project also
+   supports Python 3.11. Keep the Python launcher enabled if the installer
+   offers it.
+
+   Use Python 3.11 or 3.12 for the project's current dependencies. Newer Python
+   versions may not have a compatible installer for the pinned MediaPipe version.
 2. Download this repository using GitHub's **Code → Download ZIP**, then extract
    the ZIP. Alternatively, if you already have Git installed:
 

@@ -41,7 +41,7 @@ first run.
 
 **Don't unpin the dependencies.** MediaPipe 0.10.30+ (including 1.0.x) ships
 macOS wheels that abort the moment they open a detector, so it's held at
-0.10.21. That build needs NumPy 1.x, and OpenCV 5 needs NumPy 2 — and 0.10.21
+0.10.21. That build needs NumPy 1.x, and OpenCV 5 needs NumPy 2  -  and 0.10.21
 asks for an *unpinned* `opencv-contrib-python`, which quietly drags OpenCV 5 and
 therefore NumPy 2 back in. That's why the OpenCV pins are in there even though
 nothing in the code cares. Unpin one and you have to unpin all three.
@@ -60,7 +60,7 @@ python its_giving_v2.py
 | `q` | quit |
 | `d` | toggle the HUD |
 | `c` | recalibrate |
-| `1`–`9` `0` `-` `=` `[` `]` | force a reaction on screen for 2 seconds |
+| `1`-`9` `0` `-` `=` `[` `]` | force a reaction on screen for 2 seconds |
 
 ---
 
@@ -83,7 +83,7 @@ treat it as a normal webcam.
 Virtual camera: 'OBS Virtual Camera'  <- pick this camera in Zoom / Meet
 ```
 
-**3. Pick that device** in your meeting app — Zoom: Settings → Video → Camera.
+**3. Pick that device** in your meeting app  -  Zoom: Settings → Video → Camera.
 Meet, Teams and Discord all have the same setting under Video.
 
 **Start this before your meeting app.** Most of them scan for cameras once at
@@ -99,7 +99,7 @@ someone who likes you first.
 
 | pose | do this |
 |---|---|
-| `time_out` | referee's T — one hand flat on top, one vertical underneath |
+| `time_out` | referee's T  -  one hand flat on top, one vertical underneath |
 | `heart` | two hands, index tips together, thumb tips together |
 | `cover_nose` | both hands over your nose and mouth |
 | `crashing_out` | both hands to your head, mouth open |
@@ -114,7 +114,7 @@ someone who likes you first.
 | `suspicious` | turn your head and squint |
 | `spin` | leave the frame entirely |
 
-Assets live in `assets/`, named after the pose — `heart.jpeg`, `spin.gif`.
+Assets live in `assets/`, named after the pose  -  `heart.jpeg`, `spin.gif`.
 Swap in your own by dropping a file with the right name; JPEG, PNG and animated
 GIF all work, alpha channels composite properly, and GIF frame timings are read
 from the file. A missing asset gets you a red placeholder, not a crash.
@@ -124,7 +124,7 @@ from the file. A missing asset gets you a red placeholder, not a crash.
 
 ### Swapping a meme (~30 seconds)
 
-Drop a file in `assets/` named after the pose — `heart.png` replaces the heart
+Drop a file in `assets/` named after the pose  -  `heart.png` replaces the heart
 reaction. JPEG, PNG and animated GIF all work; transparency composites properly
 and GIF timings are read from the file. A `something_` prefix is ignored, so
 `2019_heart.jpeg` still counts. Press that pose's test key to check it sits
@@ -148,7 +148,7 @@ match wins, so put it above anything it might be mistaken for.
 You have `face` (`.nose` `.chin` `.mouth` `.w` `.h`, `.b("jawOpen")` for any
 blendshape), `hands` (`.palm` `.thumb` `.index`, `.open`), `body`
 (`.elbows_up`), `m` for expressions in sigma, and `near(a, b, k)` for "within k
-face widths" — which is what keeps it working at any distance from the camera.
+face widths"  -  which is what keeps it working at any distance from the camera.
 
 **4.** Give it an `ARM` count if it's twitchy, then tune it against the HUD.
 Getting it to fire is easy; the work is *stopping* doing it, doing everything
@@ -196,7 +196,7 @@ Landmarks come out as pixel coordinates, which depend on how far you're sitting
 from the lens. So nothing is compared in pixels: every distance is divided by
 the width of your face box first. `near(hand.index, face.mouth, 0.22)` means
 "within 22% of a face width", and that means the same thing at 40 cm and at a
-metre and a half. Hand speed gets the same treatment — face-widths per frame.
+metre and a half. Hand speed gets the same treatment  -  face-widths per frame.
 
 Head turn is the nose's position between the two edges of your face: 0 facing
 the camera, about 0.4 in full profile. Already a ratio, so already scale-free.
@@ -210,7 +210,7 @@ the offset is very personal. Some faces idle at `jawOpen` 0.02; others sit at
 0.19 doing nothing. If your mouth naturally turns up you can read `mouthSmile`
 0.3 while thinking about absolutely nothing.
 
-So `jawOpen > 0.5` is not one threshold — it's a different threshold for every
+So `jawOpen > 0.5` is not one threshold  -  it's a different threshold for every
 face that meets it. Too eager for some, physically unreachable for others. Any
 constant you pick is a compromise between people, and no individual user is the
 average of those people.
@@ -239,10 +239,10 @@ nose scrunch            z +19.3           z  +5.5        both fire
 ## What's where
 
 ```
-its_giving_v2.py   the calibrated version — the one to use
+its_giving_v2.py   the calibrated version  -  the one to use
 its_giving.py      v1: same poses, fixed thresholds
 calibration.json   your neutral face (made by --calibrate, gitignored)
-requirements.txt   pinned on purpose — read the comments before changing them
+requirements.txt   pinned on purpose  -  read the comments before changing them
 assets/            the memes, named after their pose
 models/            MediaPipe .task files (downloaded on first run)
 ```

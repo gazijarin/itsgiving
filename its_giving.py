@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-its_giving.py — meme reactions on top of your face, live in Zoom / Meet.
+its_giving.py  -  meme reactions on top of your face, live in Zoom / Meet.
 
 MediaPipe tracks your face, hands and upper body; when a pose matches, the
 matching image or GIF is pasted over your face and the frame goes out through a
@@ -87,7 +87,7 @@ def preflight(model_path):
           f"mediapipe {getattr(mp, '__version__', '?')}, exit {proc.returncode}).\n")
     if "Service is unavailable" in err or "MetalHelper" in err or proc.returncode == -6:
         print("Cause: mediapipe 0.10.30+ ships macOS wheels that abort on startup.\n"
-              "Fix (Python 3.11 or 3.12) — install the pinned set:\n"
+              "Fix (Python 3.11 or 3.12)  -  install the pinned set:\n"
               "  pip install -r requirements.txt\n"
               "If you already installed something newer by hand, force it back:\n"
               '  pip install "mediapipe==0.10.21" "numpy<2" "opencv-python<5" "opencv-contrib-python<5"\n')

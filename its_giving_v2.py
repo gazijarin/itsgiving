@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-its_giving_v2.py — meme reactions on top of your face, live in Zoom / Meet.
+its_giving_v2.py  -  meme reactions on top of your face, live in Zoom / Meet.
 
 Same as its_giving.py, but expression thresholds are measured in standard
 deviations above your own resting face rather than against fixed constants.
@@ -117,7 +117,7 @@ def preflight(model_path):
           f"mediapipe {getattr(mp, '__version__', '?')}, exit {proc.returncode}).\n")
     if "Service is unavailable" in err or "MetalHelper" in err or proc.returncode == -6:
         print("Cause: mediapipe 0.10.30+ ships macOS wheels that abort on startup.\n"
-              "Fix (Python 3.11 or 3.12) — install the pinned set:\n"
+              "Fix (Python 3.11 or 3.12)  -  install the pinned set:\n"
               "  pip install -r requirements.txt\n"
               "If you already installed something newer by hand, force it back:\n"
               '  pip install "mediapipe==0.10.21" "numpy<2" "opencv-python<5" "opencv-contrib-python<5"\n')
@@ -217,14 +217,14 @@ def calibration_warnings(base):
     """Catch the two ways a calibration goes wrong: mid-expression, or fidgeting."""
     out = []
     if base.mean.get("jawOpen", 0) > 0.30:
-        out.append("your mouth looks like it was open — don't talk during calibration")
+        out.append("your mouth looks like it was open  -  don't talk during calibration")
     if max(base.mean.get("noseSneerLeft", 0), base.mean.get("noseSneerRight", 0)) > 0.15:
-        out.append("your nose was scrunched — hold a bored face, not a reaction")
+        out.append("your nose was scrunched  -  hold a bored face, not a reaction")
     if max(base.mean.get("browInnerUp", 0), base.mean.get("browOuterUpLeft", 0)) > 0.35:
-        out.append("your eyebrows were up — relax them")
+        out.append("your eyebrows were up  -  relax them")
     pinned = sum(1 for k, v in base.sigma.items() if v >= SIGMA_CEIL)
     if pinned > 12:
-        out.append("you moved a lot — sit still and try again for a tighter baseline")
+        out.append("you moved a lot  -  sit still and try again for a tighter baseline")
     return out
 
 
@@ -260,7 +260,7 @@ def run_calibration(cap, face_det, clock, args, W, H, window):
 
     if col.n < CALIB_MIN_SAMPLES:
         print(f"Calibration failed: only {col.n} usable frames"
-              f"{' — your face was never detected' if not seen_face else ''}.\n"
+              f"{'  -  your face was never detected' if not seen_face else ''}.\n"
               "  - light your face from the front, sit head-and-shoulders in frame, and try again")
         return None
     base = col.finish()
@@ -596,7 +596,7 @@ def main():
     calib_path = os.path.join(HERE, CALIB_FILE)
     base = Baseline() if args.no_calibration else Baseline.load(calib_path)
     if base.generic and not args.calibrate and not args.no_calibration:
-        print(f"No usable {CALIB_FILE}. Running on the generic baseline — everything is harder to\n"
+        print(f"No usable {CALIB_FILE}. Running on the generic baseline  -  everything is harder to\n"
               f"trigger than it should be. Run:  python {os.path.basename(__file__)} --calibrate")
 
     model_paths = ensure_models()
